@@ -1,294 +1,365 @@
-// import Image from "next/image";
 
-// export default function Home() {
-//   return (
-//     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-//       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-//         <Image
-//           className="dark:invert"
-//           src="/next.svg"
-//           alt="Next.js logo"
-//           width={100}
-//           height={20}
-//           priority
-//         />
-//         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-//           <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-//             To get started, edit the page.js file.
-//           </h1>
-//           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-//             Looking for a starting point or more instructions? Head over to{" "}
-//             <a
-//               href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//               className="font-medium text-zinc-950 dark:text-zinc-50"
-//             >
-//               Templates
-//             </a>{" "}
-//             or the{" "}
-//             <a
-//               href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//               className="font-medium text-zinc-950 dark:text-zinc-50"
-//             >
-//               Learning
-//             </a>{" "}
-//             center.
-//           </p>
-//         </div>
-//         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-//           <a
-//             className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-//             href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//           >
-//             <Image
-//               className="dark:invert"
-//               src="/vercel.svg"
-//               alt="Vercel logomark"
-//               width={16}
-//               height={16}
-//             />
-//             Deploy Now
-//           </a>
-//           <a
-//             className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-//             href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-//             target="_blank"
-//             rel="noopener noreferrer"
-//           >
-//             Documentation
-//           </a>
-//         </div>
-//       </main>
-//     </div>
-//   );
-// }
+
 
 
 'use client';
 
 import { motion } from "framer-motion";
 import { 
-  Printer, 
-  CreditCard, 
-  Heart, 
-  BookOpen, 
-  Megaphone, 
-  CheckCircle, 
-  ArrowRight,
-  Mail
+  Phone,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Youtube,
+  Instagram,
+  MessageCircle,
+  Search,
+  MapPin,
+  Camera,
+  Mail,
+  Send,
+  CheckCircle,
+  ArrowRight
 } from "lucide-react";
 import Image from "next/image";
-
-// --- Animation Variants ---
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2
-    }
-  }
-};
+import { useState, useEffect, useRef } from "react";
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden pt-32 pb-20 lg:pt-48 lg:pb-32">
-        {/* Background Decorative Blobs */}
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+  const [isScrolled, setIsScrolled] = useState(false);
+  const containerRef = useRef(null);
 
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div 
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="max-w-4xl mx-auto text-center"
-          >
-            <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-sm font-medium mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+  // Handle scroll inside the snap container to toggle header style
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleScroll = () => {
+      // If we scroll past 50px inside the container, turn header white
+      setIsScrolled(container.scrollTop > 50);
+    };
+
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, []);
+  // 1. Add this Logic specific to the Contact Form
+const [formData, setFormData] = useState({
+  name: "",
+  phone: "",
+  message: ""
+});
+
+const handleWhatsAppSubmit = (e) => {
+  e.preventDefault();
+  
+  // 2. This formats the message
+  const text = `*New Project Enquiry* %0A%0A` +
+               `*Name:* ${formData.name} %0A` +
+               `*Phone:* ${formData.phone} %0A` +
+               `*Message:* ${formData.message}`;
+               
+  // 3. This opens WhatsApp with your number (917007648132)
+  window.open(`https://wa.me/917007648132?text=${text}`, '_blank');
+};
+
+  return (
+    <div 
+      ref={containerRef} 
+      className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth bg-white text-slate-900 selection:bg-blue-600 selection:text-white"
+    >
+      
+      {/* --- FIXED HEADER (Adapts to Scroll) --- */}
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-md' : 'bg-transparent'}`}>
+        
+        {/* Top Bar - Collapses on Scroll */}
+        <div className={`bg-[#2d3436] text-white overflow-hidden transition-all duration-300 ${isScrolled ? 'max-h-0 opacity-0' : 'max-h-12 py-2 px-6 opacity-100'}`}>
+          <div className="container mx-auto flex justify-between items-center text-xs">
+            <div className="flex items-center gap-4">
+              <a href="tel:07007648132" className="flex items-center gap-2 hover:text-blue-300">
+                <Phone className="w-3 h-3" /> 07007648132
+              </a>
+              <span className="hidden sm:flex items-center gap-2 text-slate-400">
+                <MapPin className="w-3 h-3" /> Adil Nagar, Lucknow
               </span>
-              Premium Printing Solutions
-            </motion.div>
-            
-            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 bg-clip-text text-transparent">
-              Bringing Your Vision <br className="hidden md:block" />
-              <span className="text-blue-600">To Paper.</span>
-            </motion.h1>
-            
-            <motion.p variants={fadeIn} className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              From elegant Wedding Cards to professional Corporate Identity packs. 
-              We deliver crisp, high-quality printing that leaves a lasting impression.
-            </motion.p>
-            
-            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <button className="h-12 px-8 rounded-full bg-slate-900 text-white font-medium hover:bg-slate-800 transition-all hover:scale-105 active:scale-95 flex items-center gap-2 shadow-lg shadow-slate-900/20">
-                Get a Quote <ArrowRight className="w-4 h-4" />
+            </div>
+            {/* <div className="flex items-center gap-4">
+              <span className="text-slate-400">Follow Us:</span>
+              <div className="flex gap-3">
+                <Facebook className="w-3.5 h-3.5 cursor-pointer hover:text-blue-400" />
+                <Instagram className="w-3.5 h-3.5 cursor-pointer hover:text-blue-400" />
+                <Linkedin className="w-3.5 h-3.5 cursor-pointer hover:text-blue-400" />
+              </div>
+            </div> */}
+            <div className="flex items-center gap-4">
+              <span className="text-slate-400">Follow Us:</span>
+            <div className="flex gap-3">
+    {/* FACEBOOK */}
+              <a href="https://facebook.com/JMMUNSIF" target="_blank" rel="noopener noreferrer">
+      <Facebook className="w-3.5 h-3.5 cursor-pointer hover:text-blue-400 transition-colors" />
+              </a>
+
+    {/* INSTAGRAM */}
+              <a href="https://instagram.com/jm_munsif_prints" target="_blank" rel="noopener noreferrer">
+      <Instagram className="w-3.5 h-3.5 cursor-pointer hover:text-blue-400 transition-colors" />
+              </a>
+
+    {/* LINKEDIN */}
+              {/* <a href="https://linkedin.com/in/YOUR_PROFILE_LINK" target="_blank" rel="noopener noreferrer">
+      <Linkedin className="w-3.5 h-3.5 cursor-pointer hover:text-blue-400 transition-colors" />
+              </a> */}
+            </div>
+          </div>
+          </div>
+        </div>
+
+        {/* Main Nav */}
+        <div className={`transition-colors duration-300 ${isScrolled ? 'py-2' : 'py-4 border-b border-white/10 bg-gradient-to-b from-black/40 to-transparent'}`}>
+          <div className="container mx-auto px-6 flex items-center justify-between">
+            {/* Logo */}
+            <div className="flex items-center gap-3">
+              <div className={`relative w-12 h-12 rounded-lg p-1 ${isScrolled ? 'bg-transparent' : 'bg-white/10 backdrop-blur-sm'}`}>
+                <Image src="/assets/logo.png" alt="Logo" fill className="object-contain" priority />
+              </div>
+              <div className={isScrolled ? 'text-slate-900' : 'text-white'}>
+                <h1 className="text-lg font-black uppercase leading-none tracking-tight">JM Munsif</h1>
+                <p className={`text-[10px] font-bold tracking-widest uppercase ${isScrolled ? 'text-slate-500' : 'text-slate-300'}`}>Design & Prints</p>
+              </div>
+            </div>
+
+            {/* Links */}
+            <nav className={`hidden md:flex items-center gap-8 text-sm font-bold uppercase tracking-wider ${isScrolled ? 'text-slate-600' : 'text-white'}`}>
+              <a href="#home" className="hover:text-blue-500 transition-colors">Home</a>
+              <a href="#services" className="hover:text-blue-500 transition-colors">Services</a>
+              <a href="#about" className="hover:text-blue-500 transition-colors">About</a>
+              <a href="#contact" className="px-5 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-500/30">
+                Contact
+              </a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* --- SECTION 1: HOME (Hero) --- */}
+      <section id="home" className="h-screen snap-start relative flex items-center justify-center">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src="https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?q=80&w=2070" 
+            alt="Printing Workshop" 
+            fill 
+            className="object-cover brightness-[0.3]" 
+            priority
+          />
+        </div>
+        <div className="container mx-auto px-6 relative z-10 text-center text-white mt-10">
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+            <h2 className="text-5xl md:text-8xl font-black mb-6 tracking-tight">
+              JM Munsif <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Prints</span>
+            </h2>
+            <p className="text-xl md:text-2xl text-slate-300 mb-10 font-light max-w-2xl mx-auto">
+              The <strong>best printing shop</strong> in Lucknow. We deliver the <strong>best print results</strong> and <strong>decor</strong> for your brand.
+            </p>
+            {/* Search Pill */}
+            {/* <div className="bg-white p-2 rounded-full max-w-xl mx-auto flex shadow-2xl">
+              <input className="flex-1 bg-transparent px-6 outline-none text-slate-800 placeholder:text-slate-400" placeholder="I want to print..." />
+              <button className="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition-all">
+                Search
               </button>
-              <button className="h-12 px-8 rounded-full bg-white text-slate-900 border border-slate-200 font-medium hover:bg-slate-50 transition-all hover:border-slate-300">
-                View Portfolio
-              </button>
-            </motion.div>
+            </div> */}
           </motion.div>
         </div>
       </section>
 
-      {/* 2. SERVICES SECTION (3D Cards) */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold mb-4">Our Expertise</h2>
-            <p className="text-slate-500">Everything you need to print, designed for perfection.</p>
+      {/* --- SECTION 2: SERVICES (Gallery) --- */}
+      <section id="services" className="h-screen snap-start bg-slate-50 flex flex-col justify-center py-20 relative">
+        <div className="container mx-auto px-6 h-full flex flex-col justify-center">
+          <div className="text-center mb-12">
+            <h4 className="text-blue-600 font-bold uppercase tracking-widest text-sm mb-2">What We Do</h4>
+            <h2 className="text-4xl md:text-5xl font-black text-slate-900">Our Premium Services</h2>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <ServiceCard 
-              title="Wedding & Events" 
-              desc="Luxury wedding invitations, RSVP cards, and event signage with gold foil options."
-              icon={<Heart className="w-6 h-6 text-rose-500" />}
-              color="bg-rose-50"
-            />
-            <ServiceCard 
-              title="School Essentials" 
-              desc="ID cards, report cards, notebooks, and yearbooks printed in bulk with durability."
-              icon={<BookOpen className="w-6 h-6 text-blue-500" />}
-              color="bg-blue-50"
-            />
-            <ServiceCard 
-              title="Corporate Branding" 
-              desc="Business cards, letterheads, and envelopes that define your professional identity."
-              icon={<Printer className="w-6 h-6 text-slate-700" />}
-              color="bg-slate-50"
-            />
-            <ServiceCard 
-              title="Marketing Materials" 
-              desc="High-gloss flyers, brochures, and banners to boost your business reach."
-              icon={<Megaphone className="w-6 h-6 text-orange-500" />}
-              color="bg-orange-50"
-            />
-            <ServiceCard 
-              title="Smart Cards & IDs" 
-              desc="PVC cards for employees and students with secure printing technology."
-              icon={<CreditCard className="w-6 h-6 text-purple-500" />}
-              color="bg-purple-50"
-            />
-            <ServiceCard 
-              title="Custom Packaging" 
-              desc="Boxes, labels, and stickers customized for your product needs."
-              icon={<CheckCircle className="w-6 h-6 text-green-500" />}
-              color="bg-green-50"
-            />
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-[60vh]">
+            {[
+    { title: "Wedding Cards", img: "https://images.unsplash.com/photo-1607190074257-dd4b7af0309f" },
+    { title: "Business Branding", img: "https://images.unsplash.com/photo-1633409361618-c73427e4e206" },
+    { title: "Large Format", img: "https://images.unsplash.com/photo-1572927520449-db51a39fd821" },
+    { title: "Custom Decor", img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7" },
+    { title: "ID Cards", img: "https://images.unsplash.com/photo-1587560699334-cc4da63c24b9" },
+    { title: "Brochures", img: "https://images.unsplash.com/photo-1596522354195-e8448ea165dc" },
+    { title: "3D Signage", img: "https://images.unsplash.com/photo-1550950158-d0d960dff51b" },
+    { title: "Gift Items", img: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d" },
+  ].map((item, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ scale: 0.98 }}
+                className="relative rounded-2xl overflow-hidden group shadow-lg cursor-pointer bg-slate-200"
+              >
+                <Image src={`${item.img}?q=80&w=600&auto=format&fit=crop`} alt={item.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 md:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
+                  <h3 className="text-white font-bold text-xl">{item.title}</h3>
+                  <div className="w-10 h-1 bg-blue-500 mt-2"></div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. WHY CHOOSE US (Feature Grid) */}
-      <section className="py-24 bg-slate-900 text-white overflow-hidden">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            
-            {/* Left Content */}
-            <div className="flex-1">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Why we are the <span className="text-blue-400">#1 Choice</span></h2>
-              <p className="text-slate-400 text-lg mb-8 leading-relaxed">
-                We combine traditional craftsmanship with modern printing technology. 
-                Whether it's a single prototype or 10,000 copies, quality is our guarantee.
-              </p>
-              
-              <ul className="space-y-4">
-                {[
-                  "Eco-friendly paper options",
-                  "24-hour express delivery available",
-                  "Free design consultation included",
-                  "Best-in-class color accuracy"
-                ].map((item, i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <div className="h-6 w-6 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400">
-                      <CheckCircle className="w-4 h-4" />
-                    </div>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {/* --- SECTION 3: ABOUT US (Owner & Stats) --- */}
+      <section id="about" className="h-screen snap-start bg-white flex items-center relative overflow-hidden">
+        {/* Decorative Background Element */}
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50 -skew-x-12 translate-x-32 -z-10 hidden lg:block"></div>
 
-            {/* Right Visual (Abstract Representation) */}
-            <div className="flex-1 w-full relative">
-              <div className="grid grid-cols-2 gap-4">
-                <motion.div 
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-slate-800 p-6 rounded-2xl h-48 flex flex-col justify-between border border-slate-700"
-                >
-                  <h3 className="text-4xl font-bold text-blue-400">10k+</h3>
-                  <p className="text-slate-400">Projects Delivered</p>
-                </motion.div>
-                <motion.div 
-                   whileHover={{ scale: 1.05 }}
-                   className="bg-slate-800 p-6 rounded-2xl h-48 flex flex-col justify-between border border-slate-700 mt-8"
-                >
-                  <h3 className="text-4xl font-bold text-purple-400">99%</h3>
-                  <p className="text-slate-400">Satisfaction Rate</p>
-                </motion.div>
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left: Image & Stats */}
+            <div className="relative">
+              <div className="relative h-[500px] w-full rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
+                <Image src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069" alt="Shop Interior" fill className="object-cover" />
+              </div>
+              {/* Stats Strip Floating */}
+              <div className="absolute -bottom-10 left-10 right-10 bg-slate-900 text-white p-8 rounded-2xl shadow-xl flex justify-between text-center">
+                <div>
+                  <div className="text-3xl font-bold text-blue-400">2010</div>
+                  <div className="text-xs uppercase text-slate-400 tracking-wider">Est. Since</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-blue-400">15k+</div>
+                  <div className="text-xs uppercase text-slate-400 tracking-wider">Projects</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-bold text-blue-400">100%</div>
+                  <div className="text-xs uppercase text-slate-400 tracking-wider">Quality</div>
+                </div>
               </div>
             </div>
 
+            {/* Right: Content & Owner */}
+            <div className="pt-10 lg:pt-0">
+              <h4 className="text-blue-600 font-bold uppercase tracking-widest text-sm mb-2">Our Story</h4>
+              <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">
+                Crafting Impressions <br/> Since 2010.
+              </h2>
+              <p className="text-slate-600 text-lg mb-8 leading-relaxed">
+                At <span className="font-bold text-slate-900">JM Munsif Design & Prints</span>, we don't just print ink on paper; we bring your imagination to life. From humble beginnings, we have grown into Lucknow's most trusted printing hub.
+              </p>
+
+              {/* Owner Card */}
+              <div className="bg-white border border-slate-100 p-6 rounded-2xl shadow-lg flex items-center gap-6 max-w-md">
+                <div className="w-20 h-20 bg-slate-200 rounded-full overflow-hidden relative border-2 border-blue-100">
+                   {/* Replace with owner photo */}
+                   <Image src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070" alt="Munsif Khan" fill className="object-cover" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-slate-900">Munsif Khan</h4>
+                  <p className="text-blue-600 font-medium text-sm">Founder & Owner</p>
+                  <div className="flex gap-1 mt-2">
+                    {[1,2,3,4,5].map(s => <span key={s} className="text-yellow-400 text-xs">★</span>)}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. CALL TO ACTION */}
-      <section className="py-20 bg-blue-600 text-white text-center">
+      {/* --- SECTION 4: CONTACT (Dark Theme) --- */}
+      <section id="contact" className="h-screen snap-start bg-[#0f172a] text-white flex items-center justify-center relative">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-6">Ready to start your project?</h2>
-          <p className="mb-8 text-blue-100 max-w-2xl mx-auto">
-            Contact us today for a custom quote on your printing needs. 
-            We are ready to bring your ideas to life.
-          </p>
-          <button className="bg-white text-blue-600 px-8 py-4 rounded-full font-bold shadow-xl hover:bg-slate-100 transition-colors flex items-center gap-2 mx-auto">
-            <Mail className="w-5 h-5" />
-            Contact Sales
-          </button>
+          <div className="grid lg:grid-cols-2 gap-20">
+            {/* Contact Info */}
+            <div>
+              <h2 className="text-5xl font-bold mb-8">Get In Touch</h2>
+              <p className="text-slate-400 mb-12 text-lg">
+                Ready to start your project? Visit our shop or send us a message directly.
+              </p>
+              
+              <div className="space-y-8">
+                <div className="flex items-center gap-6 group">
+                  <div className="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 uppercase font-bold">Call Us</p>
+                    <p className="text-2xl font-bold">07007648132</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-6 group">
+                  <div className="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                    <MapPin className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 uppercase font-bold">Visit Us</p>
+                    <p className="text-lg font-medium text-slate-300">Shop No. 10, Ratan Plaza,<br/>Kursi Rd, Adil Nagar, Lucknow</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-6 group">
+                  <div className="w-14 h-14 bg-green-600/10 rounded-2xl flex items-center justify-center text-green-500 group-hover:bg-green-600 group-hover:text-white transition-all">
+                    <MessageCircle className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 uppercase font-bold">WhatsApp Support</p>
+                    <p className="text-lg font-medium text-slate-300">Available 24/7 for queries</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Simple Form */}
+            {/* <div className="bg-white rounded-3xl p-10 text-slate-900 shadow-2xl">
+              <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
+              <form className="space-y-4">
+                <input className="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 outline-none focus:border-blue-500 transition-colors" placeholder="Your Name" />
+                <input className="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 outline-none focus:border-blue-500 transition-colors" placeholder="Phone Number" />
+                <textarea className="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 outline-none focus:border-blue-500 transition-colors" rows="4" placeholder="How can we help you?"></textarea>
+                <button className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+                  <Send className="w-4 h-4" /> Send Message
+                </button>
+              </form>
+            </div> */}
+            {/* Simple Form - NOW WORKING */}
+<div className="bg-white rounded-3xl p-10 text-slate-900 shadow-2xl">
+  <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
+  <form onSubmit={handleWhatsAppSubmit} className="space-y-4">
+    <input 
+      required
+      className="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 outline-none focus:border-blue-500 transition-colors" 
+      placeholder="Your Name" 
+      value={formData.name}
+      onChange={(e) => setFormData({...formData, name: e.target.value})}
+    />
+    <input 
+      required
+      type="tel"
+      className="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 outline-none focus:border-blue-500 transition-colors" 
+      placeholder="Phone Number" 
+      value={formData.phone}
+      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+    />
+    <textarea 
+      required
+      className="w-full bg-slate-50 p-4 rounded-xl border border-slate-200 outline-none focus:border-blue-500 transition-colors" 
+      rows="4" 
+      placeholder="How can we help you?"
+      value={formData.message}
+      onChange={(e) => setFormData({...formData, message: e.target.value})}
+    ></textarea>
+    <button type="submit" className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+      <Send className="w-4 h-4" /> Send to WhatsApp
+    </button>
+  </form>
+</div>
+          </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-slate-50 border-t border-slate-200 py-12 text-slate-500 text-sm text-center">
-        <p>© 2024 Your Printing Press. All rights reserved.</p>
-      </footer>
+      {/* --- FLOATING WHATSAPP --- */}
+      <a href="https://wa.me/917007648132" target="_blank" className="fixed bottom-8 left-8 z-50 hover:scale-110 transition-transform">
+        <div className="bg-[#25D366] text-white p-4 rounded-full shadow-2xl flex items-center justify-center">
+          <MessageCircle className="w-8 h-8" />
+        </div>
+      </a>
 
     </div>
-  );
-}
-
-// --- Helper Components ---
-
-function ServiceCard({ title, desc, icon, color }) {
-  return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -5 }} // Simple "Lift" effect
-      className="group relative bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300"
-    >
-      <div className={`w-12 h-12 rounded-xl ${color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-        {icon}
-      </div>
-      <h3 className="text-xl font-bold text-slate-900 mb-3">{title}</h3>
-      <p className="text-slate-500 leading-relaxed">
-        {desc}
-      </p>
-    </motion.div>
   );
 }
